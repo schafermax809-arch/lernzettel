@@ -3,6 +3,41 @@
 window.LearningLibrary=(()=>{
  const catalog=[
 {
+  "id": "informatik-php",
+  "repo": "informatik-php",
+  "prefix": "#kapitel/",
+  "chapters": [
+    {
+      "id": "php",
+      "title": "PHP & das Web"
+    },
+    {
+      "id": "formulare",
+      "title": "Formulare, GET & POST"
+    },
+    {
+      "id": "sequenzen",
+      "title": "Sequenzen & Variablen"
+    },
+    {
+      "id": "verzweigungen",
+      "title": "Verzweigungen mit if"
+    },
+    {
+      "id": "switch",
+      "title": "Mehrfachauswahl mit switch"
+    },
+    {
+      "id": "diagramme",
+      "title": "EVA, PAP & Struktogramme"
+    },
+    {
+      "id": "umgebung",
+      "title": "Code erklären & lokal testen"
+    }
+  ]
+},
+{
   "id": "vwl-geldpolitik",
   "repo": "vwl-geldpolitik",
   "prefix": "#lernen/",
