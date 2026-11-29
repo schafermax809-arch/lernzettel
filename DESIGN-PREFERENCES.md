@@ -13,3 +13,11 @@ Diese Datei bewahrt die Präferenzen projektbezogen für spätere Arbeiten auf. 
 ## Aktuell gewählte Farbpalette
 
 Der Nutzer hat aus vier Bildentwürfen ausdrücklich Variante 1 gewählt: Nachtblau `#152238`, Elfenbein `#F3EDE1` und goldene Akzente `#D6AD60`. Diese Wahl betrifft die gesamte Website einschließlich Regal- und Kartenansicht. Die bestehenden sieben Buchfarben bleiben erhalten. Die frühere Bordeaux-Creme-Fassung bleibt als historische Referenz gesichert.
+
+## Aktueller Wunsch – 29.11.2026
+
+Das Bücherregal durch ein modernes Cylinder Carousel mit echten Website-Vorschauen ersetzen. Über jeder Vorschau stehen das Thema und bei mehreren Klausuren desselben Fachs feste chronologische Nummern (Nr. 1, Nr. 2, künftig Nr. 3 usw.). Nachtblau, Elfenbein und Gold bleiben die gewählte Palette. Das Raster bietet eine alternative Übersicht.
+
+## Neue Standardansicht · 29.11.2026
+
+Auf ausdrücklichen Wunsch ersetzt ein modernes Cylinder Carousel das Bücherregal. Echte Website-Vorschauen statt Buchcover, darüber das Thema sowie Fach und Klausurnummer. Mehrere Lernseiten desselben Fachs erhalten feste chronologische Nummern (Nr. 1, Nr. 2, anschließend Nr. 3 usw.). Die gewählte Palette Nachtblau, Elfenbein und Gold bleibt erhalten. Eine Rasteransicht ergänzt das Karussell.

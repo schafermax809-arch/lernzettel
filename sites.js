@@ -24,3 +24,14 @@ window.PortalArt=(type)=>{
  if(type==='math')return base('<text class="art-glyph" x="95" y="199">Σ</text><path class="art-line" d="M241 225V62h147M250 211c37 1 35-119 68-120s32 118 69 120"/><path class="art-axis" d="M254 225h140"/><text class="art-caption" x="37" y="253">STATISTIK / WAHRSCHEINLICHKEIT</text><circle class="art-point" cx="318" cy="91" r="5"/>');
  return base('<path class="art-line" d="M230 57v169m-107 8h214M115 92h230M139 94l-48 86h96Zm182 0-48 86h96Z"/><path class="art-fill" d="M91 180c0 43 96 43 96 0M273 180c0 43 96 43 96 0"/><circle class="art-point" cx="230" cy="57" r="8"/><text class="art-caption" x="38" y="260">BETRIEBSWIRTSCHAFT / RECHNUNGSWESEN</text>');
 };
+
+// Stable exam numbers: older learning sites retain their number when new ones are added.
+// Add the next explicit number within a subject for each future exam.
+(() => {
+ const exams={informatik:1,'informatik-php':2,vwl:1,'vwl-geldpolitik':2,mathe:1,mathe2:2,brc:1,brcwelt:2};
+ for(const site of window.LEARNING_SITES){
+  site.examNo=exams[site.id]||null;
+  site.topic=site.bookTitle;
+  site.title=site.subject+(site.examNo?' – Klausur Nr. '+site.examNo:'')+' · '+site.topic;
+ }
+})();

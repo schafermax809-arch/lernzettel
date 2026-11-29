@@ -1,73 +1,31 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#152238">
-  <meta name="description" content="Dein eigener Lernraum. Mathe, Biologie, BRC, VWL und Informatik – alle deine Lernseiten an einem Ort.">
-  <title>weiter. · Dein Lernraum</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/syne.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=9-php">
-  <link rel="stylesheet" href="shelf.css?v=9-php">
-  <script src="sites.js?v=9-php" defer></script>
-  <link rel="stylesheet" href="library.css?v=9-php">
-  <script src="library.js?v=9-php" defer></script>
-  <script src="covers.js?v=9-php" defer></script>
-  <script src="shelf.js?v=9-php" defer></script>
-  <script src="app.js?v=9-php" defer></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c30">
+<meta name="description" content="Deine Lernwebsites im 3D-Karussell. Echte Seitenvorschauen, klare Klausurnummern und direkte Kapitel für Mathe, Biologie, BRC, VWL und Informatik.">
+<title>weiter. · Dein Lernraum</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="fonts/syne.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="carousel.css?v=cylinder-1"><script src="sites.js?v=cylinder-1" defer></script><script src="library.js?v=9-php" defer></script><script src="portal.js?v=cylinder-1" defer></script>
 </head>
-<body data-layout="books">
-  <a class="skip-link" href="#sammlung">Zur Sammlung</a>
-  <main>
-  <div class="cover" id="start">
-    <header class="header wrap">
-      <a class="wordmark" href="#start" aria-label="weiter. Startseite">weiter<span>.</span></a>
-      <span class="header-caption">Dein eigener Lernraum</span>
-      <nav aria-label="Hauptnavigation">
-        <a href="#sammlung" id="collection-nav">Sammlung <span aria-hidden="true">↗</span></a>
-        <button id="favorites-nav" type="button" aria-pressed="false">Favoriten <span id="favorites-count">0</span></button>
-      </nav>
-    </header>
-      <div class="layout-control wrap"><div class="layout-switch" role="group" aria-label="Ansicht wählen"><button type="button" data-layout-choice="books" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h4v14H2zM8 3h4v14H8zM14 4l3-1 3 13-3 1z"/></svg>Regal</button><button type="button" data-layout-choice="cards" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h6v6H2zM12 3h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Karten</button></div></div>
-      <section class="hero wrap" aria-labelledby="hero-heading">
-        <div class="hero-copy">
-          <div class="hero-index"><span class="index-line" aria-hidden="true"></span><span>9 Lernseiten. 5 Fächer. Dein Tempo.</span></div>
-          <h1 id="hero-heading">Womit legst<br>du heute <span class="hero-word">los<span class="word-dot">?</span><svg viewBox="0 0 210 30" aria-hidden="true"><path d="M6 21Q98 2 203 13"/></svg></span></h1>
-          <p>Alles, was du zum Lernen gebaut hast.<br>Hier findet jeder nächste Schritt seinen Platz.</p>
-          <a class="pill-button magnetic" href="#sammlung"><span>Deine Sammlung entdecken</span><span class="button-arrow" aria-hidden="true">↗</span></a>
-          <div class="hero-subjects" aria-label="Fächer">Mathe <span>·</span> Bio <span>·</span> BRC <span>·</span> VWL <span>·</span> Informatik</div>
-        </div>
-        <div class="hero-showcase">
-          <div class="deck" id="deck" aria-label="Lernseite auswählen">
-            <div class="deck-orbit" aria-hidden="true"></div>
-            <div class="deck-sheet back-one" aria-hidden="true"><span>Biologie</span><span class="back-symbol">bio.</span><span>Zusammenhänge entdecken</span></div>
-            <div class="deck-sheet back-two" aria-hidden="true"><span>Informatik</span><span class="back-symbol">{ }</span><span>Logisch weiterdenken</span></div>
-            <a id="featured-link" class="deck-sheet front" href="https://schafermax809-arch.github.io/mathe-klausur2/" target="_blank" rel="noopener noreferrer" data-open="mathe2">
-              <div class="sheet-top"><span id="featured-subject">Mathe</span><span aria-hidden="true">↗</span></div>
-              <div class="featured-art" id="featured-art" aria-hidden="true"></div>
-              <div class="sheet-bottom"><div><span id="featured-kicker">Stochastik</span><h2 id="featured-title">Mathe Klausur 2</h2></div><span class="sheet-circle" aria-hidden="true">↗</span></div>
-            </a>
-            <span class="deck-note" aria-hidden="true">Ein Fach. Viele Möglichkeiten.</span>
-          </div>
-          <div class="deck-navigation"><span class="deck-counter"><strong id="deck-current">01</strong><span> / 09</span></span><div class="deck-dots" id="deck-dots" role="group" aria-label="Vorschau auswählen"></div><div class="deck-arrows"><button id="previous-site" type="button" aria-label="Vorherige Lernseite">←</button><button id="next-site" type="button" aria-label="Nächste Lernseite">→</button></div></div>
-        </div>
-      </section>
-      <div class="cover-end wrap"><span>Ein guter Ort, um weiterzumachen.</span><a href="#sammlung">Runterscrollen <span aria-hidden="true">↓</span></a></div>
-  </div>
-      <section class="collection-section wrap" id="sammlung" aria-labelledby="collection-heading">
-        <div class="collection-heading"><div><span class="section-index">01 / DEINE SAMMLUNG</span><h2 id="collection-heading">Such dir deinen<br>nächsten Schritt aus<span>.</span></h2></div><p>Erklärungen, Übungen und Klausurtraining.<br>Deine Lernseiten, nach Fach sortiert.</p></div>
-        <div class="collection-tools"><div class="filters" id="subject-filters" role="group" aria-label="Nach Fach filtern"></div><div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><label class="sr-only" for="search">Lernseiten durchsuchen</label><input type="search" id="search" placeholder="Fach oder Thema suchen" autocomplete="off"><kbd aria-hidden="true">/</kbd></div></div>
-        <div class="results-meta"><span id="results-status" role="status" aria-live="polite">9 Lernseiten</span><button type="button" id="reset-filters" hidden>Alle Seiten anzeigen <span aria-hidden="true">↗</span></button><span class="new-tab-note">Lernseiten öffnen in einem neuen Tab <span aria-hidden="true">↗</span></span></div>
-        <div class="site-grid" id="site-grid"></div>
-        <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">∗</span><h3 id="empty-title">Hier ist noch Platz.</h3><p id="empty-description"></p><button type="button" class="ink-button" id="empty-reset">Sammlung anzeigen <span aria-hidden="true">↗</span></button></div>
-      </section>
-      <section class="recent-section wrap" id="recent-section" aria-labelledby="recent-title" hidden><div class="recent-heading"><h2 id="recent-title">Zuletzt geöffnet</h2><button type="button" id="clear-recent">Verlauf leeren</button></div><div id="recent-list" class="recent-list"></div></section>
-      <section class="closing wrap"><div class="closing-mark" aria-hidden="true">w.</div><div><p>Ein Ort für alles,<br>was du noch vorhast.</p><span>Heute ein kleiner Schritt. Morgen ein bisschen weiter.</span></div><a href="#start" class="back-to-top" aria-label="Zurück nach oben">↑</a></section>
-    </main>
-    <footer class="footer wrap"><a class="footer-brand" href="#start">weiter.</a><span>Favoriten, Verlauf und letzte Kapitel bleiben in diesem Browser.</span><span>Dein Lernraum. Dein Tempo.</span></footer>
-    <div class="toast" id="toast" role="status" hidden></div>
-    <noscript><div class="noscript wrap">Aktiviere JavaScript für Suche und Favoriten. Deine Lernseiten: <a href="https://schafermax809-arch.github.io/informatik-php/">Informatik – PHP Lernwerkstatt</a> · <a href="https://schafermax809-arch.github.io/vwl-geldpolitik/">VWL – Geldpolitik</a> · <a href="https://schafermax809-arch.github.io/mathe-klausur2/">Mathe Klausur 2</a> · <a href="https://schafermax809-arch.github.io/mathe/">Mathe Lerncenter</a> · <a href="https://schafermax809-arch.github.io/biotop-lernplattform/">Biotop</a> · <a href="https://schafermax809-arch.github.io/brc-lernwelt/">BRC Lernwelt</a> · <a href="https://schafermax809-arch.github.io/BRC/">BRC Lernraum</a> · <a href="https://schafermax809-arch.github.io/VWL/">VWL Studio</a> · <a href="https://schafermax809-arch.github.io/Informatik/">Informatik</a></div></noscript>
-</body>
-</html>
+<body>
+<a class="skip-link" href="#sammlung">Zur Sammlung</a>
+<header class="header wrap" id="start"><a class="wordmark" href="#start" aria-label="weiter. Startseite">weiter<span>.</span></a><span class="header-caption">Dein eigener Lernraum</span><nav aria-label="Hauptnavigation"><a href="#sammlung">Sammlung</a><button type="button" id="favorites-nav" aria-pressed="false">Favoriten <span id="favorites-count">0</span></button></nav></header>
+<main>
+<section class="intro wrap" aria-labelledby="hero-heading"><p class="eyebrow">9 Lernseiten. 5 Fächer. Dein Tempo.</p><h1 id="hero-heading">Dein nächster <em>Aha-Moment.</em></h1><p>Dreh dich zum richtigen Thema. Deine Lernseiten, einen Klick entfernt.</p></section>
+<section class="collection wrap" id="sammlung" aria-label="Deine Lernseiten">
+<div class="collection-top"><h2 class="collection-label">DEINE SAMMLUNG</h2><div class="view-switch" id="view-switch" role="group" aria-label="Ansicht wählen"><button type="button" data-layout="carousel" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="7"/><path d="M9 6h6v12H9z"/></svg>Karussell</button><button type="button" data-layout="grid" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Raster</button></div></div>
+<div class="tools"><div class="filters" id="subject-filters" role="group" aria-label="Nach Fach filtern"></div><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><label class="sr-only" for="search">Lernseiten durchsuchen</label><input type="search" id="search" placeholder="Fach, Thema oder Nr. suchen" autocomplete="off"><kbd aria-hidden="true">/</kbd></div></div>
+<div class="results"><span id="results-count" role="status" aria-live="polite">9 Lernseiten</span><button type="button" id="reset-filters" class="text-button" hidden>Alles anzeigen</button><span>Deine Lernseite öffnet in einem neuen Tab</span></div>
+<div class="carousel-view" id="carousel-view" role="region" aria-roledescription="Karussell" aria-label="Website-Vorschauen">
+<div class="carousel-stage" id="carousel-stage"><div class="cylinder" id="cylinder"></div></div>
+<div class="carousel-controls"><button class="round-button previous" type="button" id="previous-slide" aria-label="Vorherige Lernseite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><span class="carousel-position"><strong id="current-index">01</strong> / <span id="total-count">09</span></span><div class="carousel-dots" id="carousel-dots" role="group" aria-label="Lernseite auswählen"></div><button class="round-button" type="button" id="next-slide" aria-label="Nächste Lernseite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+<p class="gesture-hint">Ziehen, wischen oder mit den Pfeiltasten entdecken</p><p id="carousel-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+<div class="selected-detail" id="selected-detail"></div><div class="grid-view" id="grid-view" hidden></div>
+<div class="empty-state" id="empty-state" hidden><h2>Noch nicht das Richtige gefunden?</h2><p id="empty-description"></p><button type="button" id="empty-reset" class="primary-button">Alle Lernseiten anzeigen</button></div>
+</section>
+<section class="recent-section wrap" id="recent-section" hidden aria-labelledby="recent-title"><div class="recent-heading"><h2 id="recent-title">Zuletzt geöffnet</h2><button type="button" id="clear-recent" class="text-button">Verlauf leeren</button></div><div class="recent-list" id="recent-list"></div></section>
+</main>
+<footer class="footer wrap"><a class="footer-brand" href="#start">weiter.</a><span>Favoriten, Verlauf und letzte Kapitel bleiben in diesem Browser.</span><a href="#start">Zurück nach oben</a></footer>
+<noscript><p class="wrap">Deine Lernseiten: <a href="https://schafermax809-arch.github.io/Informatik/">Informatik Nr. 1</a> · <a href="https://schafermax809-arch.github.io/informatik-php/">Informatik Nr. 2</a> · <a href="https://schafermax809-arch.github.io/mathe/">Mathe Nr. 1</a> · <a href="https://schafermax809-arch.github.io/mathe-klausur2/">Mathe Nr. 2</a> · <a href="https://schafermax809-arch.github.io/VWL/">VWL Nr. 1</a> · <a href="https://schafermax809-arch.github.io/vwl-geldpolitik/">VWL Nr. 2</a> · <a href="https://schafermax809-arch.github.io/BRC/">BRC Nr. 1</a> · <a href="https://schafermax809-arch.github.io/brc-lernwelt/">BRC Nr. 2</a> · <a href="https://schafermax809-arch.github.io/biotop-lernplattform/">Biologie</a>. Aktiviere JavaScript für Karussell und Suche.</p></noscript>
+</body></html>
