@@ -2,6 +2,7 @@
 // Shared, browser-local chapter links and last actually viewed learning chapter.
 window.LearningLibrary=(()=>{
  const catalog=[
+{"id":"spanisch-trainer","repo":"spanisch-trainer","prefix":"#","chapters":[{"id":"start","title":"Dein Lernplan"},{"id":"vokabeln","title":"Vokabeln & Wendungen"},{"id":"schreiben","title":"Bewerbung & E-Mail"},{"id":"hoeren","title":"Hörverstehen"},{"id":"lesen","title":"Leseverstehen"},{"id":"grammatik","title":"Grammatik & Merkhilfen"},{"id":"klausur","title":"Probeklausur"}]},
 {
   "id": "informatik-php",
   "repo": "informatik-php",

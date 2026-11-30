@@ -17,7 +17,7 @@
  // Keep chapter links on the real learning site, including in a localhost preview.
  const external=(s,href)=>{const target=new URL(s.url),chapter=new URL(href);target.hash=chapter.hash;target.search=chapter.search;return target.href;};
  const url=s=>external(s,LearningLibrary.resume(s.id)?.url||s.url);
- const preview=s=>`<span class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span>${esc(new URL(s.url).pathname.replace(/\/$/,''))}</span><span>◦</span></span><img src="previews/${s.id}.jpg${s.previewVersion?`?v=${encodeURIComponent(s.previewVersion)}`:""}" alt="Startseite: ${esc(s.title)}" width="1280" height="720" draggable="false">`;
+ const preview=s=>`<span class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span>${esc(new URL(s.url).pathname.replace(/\/$/,''))}</span><span>◦</span></span><img src="previews/${s.preview||s.id+'.jpg'}${s.previewVersion?`?v=${encodeURIComponent(s.previewVersion)}`:""}" alt="Startseite: ${esc(s.title)}" width="1280" height="720" draggable="false">`;
  function renderRecents(){
   $('#recent-section').hidden=!recents.length;
   $('#recent-list').innerHTML=recents.map(v=>{const s=sites.find(s=>s.id===v.id);return `<a href="${esc(url(s))}" data-open="${s.id}" target="_blank" rel="noopener noreferrer"><span>${esc(course(s))}</span>${esc(s.topic)}</a>`;}).join('');
@@ -51,7 +51,7 @@
   $('#carousel-dots').innerHTML=list.map((s,i)=>`<button type="button" data-dot="${i}" aria-label="${esc(s.title)} auswählen" aria-pressed="${i===selected}"></button>`).join('');$('#total-count').textContent=String(list.length).padStart(2,'0');$('#previous-slide').disabled=$('#next-slide').disabled=list.length<2;choose(selected);favoriteState();
  }
  function reset(){subject='Alle';query='';onlyFavorites=false;$('#search').value='';render();}
- $('#subject-filters').innerHTML=['Alle','Mathe','Biologie','BRC','VWL','Informatik'].map(s=>`<button type="button" data-subject="${s}" aria-pressed="${s==='Alle'}">${s}</button>`).join('');
+ $('#subject-filters').innerHTML=['Alle','Mathe','Biologie','BRC','VWL','Informatik','Spanisch'].map(s=>`<button type="button" data-subject="${s}" aria-pressed="${s==='Alle'}">${s}</button>`).join('');
  $('#subject-filters').addEventListener('click',e=>{const b=e.target.closest('[data-subject]');if(b){subject=b.dataset.subject;render();}});
  $('#search').addEventListener('input',e=>{query=e.target.value;render();});
  $('#favorites-nav').addEventListener('click',()=>{onlyFavorites=!onlyFavorites;subject='Alle';query='';$('#search').value='';render();$('#sammlung').scrollIntoView({block:'start'});});
