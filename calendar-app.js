@@ -1,28 +1,57 @@
-import {localDate,monthGrid,moveMonth,examId,linkState} from './calendar-model.mjs';
+import {localDate,monthGrid,moveMonth,examId,linkState,shiftDate,weekLayout} from './calendar-model.mjs?v=week-1';
 const $=selector=>document.querySelector(selector);
 const make=(tag,text,className)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
 const config=window.WEITER_CALENDAR_CONFIG,sites=window.LEARNING_SITES||[];
 const preview=location.hostname==='127.0.0.1'&&location.port==='49382'&&new URLSearchParams(location.search).get('preview')==='1';
-const today=localDate();let year=Number(today.slice(0,4)),month=Number(today.slice(5,7))-1;
-let view=matchMedia('(max-width:650px)').matches?'list':'month',exams=[],links=new Map(),selected=null,session=null,client=null,canEdit=false,loading=false,sequence=0;
+const today=localDate();let focusDate=today,year=Number(today.slice(0,4)),month=Number(today.slice(5,7))-1;
+let view='week',exams=[],links=new Map(),selected=null,session=null,client=null,canEdit=false,loading=false,sequence=0;
 const short={Informatik:'INF',Spanisch:'SPA',Biologie:'BIO',Englisch:'ENG',Deutsch:'DEU',Mathe:'MAT',BRC:'BRC',VWL:'VWL'};
 const dateLabel=date=>new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Berlin'}).format(new Date(date+'T12:00:00Z'));
 function showMessage(text){$('#calendar-message').textContent=text||'';$('#calendar-message').hidden=!text;}
 function status(exam){const state=linkState(exam,links,exams,sites);return !canEdit&&state.status==='review'?{...state,label:'Zuordnung offen'}:state;}
-function setSelected(exam){selected=examId(exam);render();}
+function focusOn(date){focusDate=date;year=Number(date.slice(0,4));month=Number(date.slice(5,7))-1;}
+function setSelected(exam){selected=examId(exam);focusOn(exam.date);render();if(view==='week'){const block=$('.timetable-event[aria-pressed="true"]');block?.focus({preventScroll:true});block?.scrollIntoView({block:'nearest',inline:'nearest'});}}
+function renderWeek(week){
+  const board=$('#week-board');board.replaceChildren();board.dataset.days=String(week.days.length);
+  const headers=make('div',undefined,'timetable-headers'),corner=make('div','Zeit','timetable-corner');headers.append(corner);
+  for(const date of week.days){const header=make('div',undefined,'timetable-heading'+(date===today?' is-today':''));header.append(make('span',new Intl.DateTimeFormat('de-DE',{weekday:'short',timeZone:'Europe/Berlin'}).format(new Date(date+'T12:00Z'))));const time=make('time',new Intl.DateTimeFormat('de-DE',{day:'2-digit',month:'2-digit',timeZone:'Europe/Berlin'}).format(new Date(date+'T12:00Z')));time.dateTime=date;header.append(time);headers.append(header);}
+  const columns=make('div',undefined,'timetable-columns'),axis=make('div',undefined,'timetable-axis');axis.setAttribute('aria-hidden','true');
+  const pixelsPerHour=76,height=(week.end-week.start)/60*pixelsPerHour;columns.style.height=height+'px';
+  for(let minute=week.start;minute<=week.end;minute+=60){const tick=make('span',`${String(Math.floor(minute/60)).padStart(2,'0')}:00`,'time-tick'+(minute===week.end?' is-last':''));tick.style.top=((minute-week.start)/(week.end-week.start)*100)+'%';axis.append(tick);}
+  columns.append(axis);
+  for(const date of week.days){
+    const column=make('section',undefined,'timetable-day'+(date===today?' is-today':''));column.setAttribute('aria-label',dateLabel(date));
+    for(const item of week.events.filter(e=>e.exam.date===date)){
+      const exam=item.exam,state=status(exam),button=make('button',undefined,'timetable-event');button.type='button';button.dataset.status=state.status;button.dataset.compact=String(item.height/100*height<90);
+      button.style.top=`calc(${item.top}% + 2px)`;button.style.height=`calc(${item.height}% - 4px)`;button.style.left=`calc(${item.lane/item.lanes*100}% + 3px)`;button.style.width=`calc(${100/item.lanes}% - 6px)`;
+      button.setAttribute('aria-pressed',String(selected===examId(exam)));button.setAttribute('aria-label',`${exam.subject}, ${dateLabel(date)}, ${exam.start} bis ${exam.end}, ${state.label}${exam.rooms?.length?', Raum '+exam.rooms.join(', '):''}`);
+      button.append(make('strong',item.lanes>1?short[exam.subject]||exam.subject:exam.subject),make('span',`${exam.start}–${exam.end}`,'event-time'));
+      if(exam.rooms?.length)button.append(make('span','Raum '+exam.rooms.join(', '),'event-room'));
+      button.append(make('span',({ready:'Lernseite vorhanden',working:'In Arbeit',review:'Zuordnung offen',missing:'Lernseite fehlt'})[state.status],'event-site'));
+      button.addEventListener('click',()=>setSelected(exam));column.append(button);
+    }
+    columns.append(column);
+  }
+  board.append(headers,columns);$('#week-empty').hidden=week.events.length>0;
+}
 function renderNext(){
   const now=new Date(),parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(p=>[p.type,p.value]));
   const next=exams.find(e=>e.date>today||(e.date===today&&e.end>`${parts.hour}:${parts.minute}`));
   const box=$('#next-exam');box.replaceChildren();box.hidden=!next;if(!next)return;
   const content=make('div');content.append(make('p','Nächste Klausur'),make('h2',next.subject+' · '+dateLabel(next.date)));
   const note=make('p',`${next.start}–${next.end} Uhr · ${status(next).label}`);content.append(note);
-  const button=make('button','Klausur ansehen','primary');button.type='button';button.addEventListener('click',()=>{year=Number(next.date.slice(0,4));month=Number(next.date.slice(5,7))-1;setSelected(next);});
+  const button=make('button','Klausur ansehen','primary');button.type='button';button.addEventListener('click',()=>setSelected(next));
   box.append(content,button);
 }
 function render(){
-  $('#month-title').textContent=new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric',timeZone:'Europe/Berlin'}).format(new Date(Date.UTC(year,month,1,12)));
-  $('#month-view').hidden=view!=='month';$('#list-view').hidden=view!=='list';
-  $('#month-view-button').setAttribute('aria-pressed',String(view==='month'));$('#list-view-button').setAttribute('aria-pressed',String(view==='list'));
+  const week=weekLayout(exams,focusDate),rangeDate=date=>new Intl.DateTimeFormat('de-DE',{day:'2-digit',month:'2-digit',timeZone:'Europe/Berlin'}).format(new Date(date+'T12:00Z'));
+  $('#month-title').textContent=view==='week'?`${rangeDate(week.days[0])} – ${rangeDate(week.days.at(-1))}${week.days.at(-1).slice(0,4)}`:new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric',timeZone:'Europe/Berlin'}).format(new Date(Date.UTC(year,month,1,12)));
+  $('#period-caption').textContent=view==='week'?`Kalenderwoche ${week.number}`:view==='month'?'Monatsübersicht':'Klausuren im Monat';
+  $('#calendar-date').value=focusDate;
+  $('#week-view').hidden=view!=='week';$('#month-view').hidden=view!=='month';$('#list-view').hidden=view!=='list';
+  for(const mode of ['week','month','list'])$(`#${mode}-view-button`).setAttribute('aria-pressed',String(view===mode));
+  $('#previous-month').setAttribute('aria-label',view==='week'?'Vorherige Woche':'Vorheriger Monat');$('#next-month').setAttribute('aria-label',view==='week'?'Nächste Woche':'Nächster Monat');
+  renderWeek(week);
   const byDay=new Map();for(const exam of exams){if(!byDay.has(exam.date))byDay.set(exam.date,[]);byDay.get(exam.date).push(exam);}
   const grid=$('#month-grid');grid.replaceChildren();
   for(const day of monthGrid(year,month)){
@@ -110,16 +139,17 @@ async function loadData(action='status'){
 function clearPrivateView(){
   sequence++;session=null;canEdit=false;exams=[];links.clear();selected=null;
   $('#calendar-section').hidden=false;$('#login-section').hidden=true;$('#signout').hidden=true;$('#manage-calendar').hidden=false;
-  for(const selector of ['#month-grid','#list-view','#exam-detail','#next-exam'])$(selector).replaceChildren();showMessage('');
+  for(const selector of ['#week-board','#month-grid','#list-view','#exam-detail','#next-exam'])$(selector).replaceChildren();showMessage('');
 }
 async function openSession(next){
   if(!next||session?.user.id!==next.user.id)clearPrivateView();session=next;
   $('#calendar-section').hidden=false;$('#login-section').hidden=true;await loadData();
 }
-$('#previous-month').addEventListener('click',()=>{({year,month}=moveMonth(year,month,-1));render();});
-$('#next-month').addEventListener('click',()=>{({year,month}=moveMonth(year,month,1));render();});
-$('#today').addEventListener('click',()=>{year=Number(today.slice(0,4));month=Number(today.slice(5,7))-1;render();});
-$('#month-view-button').addEventListener('click',()=>{view='month';render();});$('#list-view-button').addEventListener('click',()=>{view='list';render();});
+function changePeriod(step){selected=null;if(view==='week')focusOn(shiftDate(focusDate,step*7));else{const next=moveMonth(year,month,step);focusOn(`${next.year}-${String(next.month+1).padStart(2,'0')}-01`);}render();}
+$('#previous-month').addEventListener('click',()=>changePeriod(-1));$('#next-month').addEventListener('click',()=>changePeriod(1));
+$('#today').addEventListener('click',()=>{selected=null;focusOn(today);render();});
+$('#calendar-date').addEventListener('change',event=>{if(/^\d{4}-\d{2}-\d{2}$/.test(event.target.value)){selected=null;focusOn(event.target.value);render();}});
+for(const mode of ['week','month','list'])$(`#${mode}-view-button`).addEventListener('click',()=>{view=mode;render();});
 $('#sync').addEventListener('click',()=>loadData(canEdit?'sync':'status'));
 $('#manage-calendar').addEventListener('click',()=>{const login=$('#login-section');login.hidden=!login.hidden;if(!login.hidden)$('#email').focus();});
 $('#signout').addEventListener('click',async()=>{if(preview){location.href='./kalender.html';return;}clearPrivateView();await client.auth.signOut();});

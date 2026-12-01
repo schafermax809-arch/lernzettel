@@ -1,6 +1,8 @@
 # Gemeinsamer Klausurkalender
 
-`kalender.html` ergänzt das bestehende Lernportal um eine Monats- und Listenansicht. Eine Klausur kann einer Lernseite und dem Status „vorhanden“, „in Arbeit“ oder „fehlt“ zugeordnet werden. Automatische Vorschläge müssen vor der Übernahme bestätigt werden.
+`kalender.html` ergänzt das bestehende Lernportal um ein Wochenraster mit Uhrzeiten wie bei Untis. Gelbe Klausurblöcke werden nach Beginn und Dauer positioniert; überlappende Termine stehen nebeneinander. Die Standardwoche zeigt Montag bis Freitag und bei Wochenendklausuren zusätzlich Samstag und Sonntag. Kalenderwochen, Datumsauswahl sowie Monats- und Listenansicht erleichtern die Navigation. Auf schmalen Bildschirmen lässt sich das Wochenraster seitlich scrollen.
+
+Eine Klausur kann einer Lernseite und dem Status „vorhanden“, „in Arbeit“ oder „fehlt“ zugeordnet werden. Automatische Vorschläge müssen vor der Übernahme bestätigt werden.
 
 Alle Besucher sehen denselben Kalender ohne Anmeldung. Die Termine stehen nicht als Dateien im Repository; die Seite lädt eine öffentliche Leseprojektion aus Supabase. Nur das bestätigte Betreiberkonto kann Lernseiten zuordnen oder einen Untis-Abruf auslösen. Der Untis-Zugang bleibt ausschließlich in den Supabase Function Secrets.
 
@@ -8,7 +10,7 @@ Die parameterlose RPC `weiter_public_calendar()` veröffentlicht Datum, Uhrzeit,
 
 ## Dateien
 
-- `calendar-app.js`, `calendar-model.mjs`, `calendar.css`: Oberfläche und Zuordnung der Lernseiten.
+- `calendar-app.js`, `calendar-model.mjs`, `calendar.css`, `timetable.css`: Oberfläche, zeitgenaues Wochenraster und Zuordnung der Lernseiten.
 - `calendar-config.js`: Projekt-URL und öffentlicher Publishable-Schlüssel. Hier dürfen keine geheimen Schlüssel stehen.
 - `supabase/migrations/202612010001_calendar.sql`: Tabellen, Zugriffsregeln und ausschließlich serverseitig aufrufbare Synchronisierungsfunktionen.
 - `supabase/migrations/202612010002_public_calendar.sql`: öffentliche Leseprojektion ohne Kontoinformationen oder Schreibzugriff.
@@ -54,4 +56,4 @@ Die Einrichtung verwendet moderne Publishable-/Secret-Schlüssel; sie hängt nic
 
 ## Validierung
 
-Die Node-Tests prüfen Zeiträume, ISO-Uhrzeiten, Zusammenfassung von Klausurblöcken, eigene Schülerressource, Abmeldung bei Fehlern, Zugriffsprüfung und Erhalt des letzten Stands. Die Datenbanktests führen beide tatsächlichen Migrationen zweimal in PGlite/PostgreSQL aus. Sie prüfen öffentliche Leserechte, Abgleich der Lernseiten, Ausschluss fremder Daten und den Schutz vor anonymen Schreib- oder Synchronisierungsaufrufen. PGlite ersetzt lediglich den SHA-256-Einstieg von `pgcrypto`; Cron, Vault und der tatsächliche Cloud-Abruf benötigen zusätzlich einen Test im Supabase-Projekt.
+Die Node-Tests prüfen ISO-Kalenderwochen über Jahresgrenzen, Position und Dauer der Wochenblöcke, Überlappungen, Wochenendtermine, Zeiträume, ISO-Uhrzeiten, Zusammenfassung von Klausurblöcken, eigene Schülerressource, Abmeldung bei Fehlern, Zugriffsprüfung und Erhalt des letzten Stands. Die Datenbanktests führen beide tatsächlichen Migrationen zweimal in PGlite/PostgreSQL aus. Sie prüfen öffentliche Leserechte, Abgleich der Lernseiten, Ausschluss fremder Daten und den Schutz vor anonymen Schreib- oder Synchronisierungsaufrufen. PGlite ersetzt lediglich den SHA-256-Einstieg von `pgcrypto`; Cron, Vault und der tatsächliche Cloud-Abruf benötigen zusätzlich einen Test im Supabase-Projekt.
