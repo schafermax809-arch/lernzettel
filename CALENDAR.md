@@ -1,14 +1,17 @@
-# Privater Klausurkalender
+# Gemeinsamer Klausurkalender
 
 `kalender.html` ergänzt das bestehende Lernportal um eine Monats- und Listenansicht. Eine Klausur kann einer Lernseite und dem Status „vorhanden“, „in Arbeit“ oder „fehlt“ zugeordnet werden. Automatische Vorschläge müssen vor der Übernahme bestätigt werden.
 
-Die öffentliche Website enthält keine Klausurtermine. Nach der Anmeldung lädt sie die persönlichen Daten aus Supabase. Der Zugriff ist auf die bestätigte E-Mail-Adresse des Kalenderbesitzers begrenzt. Ein eigenes Kalender-Passwort dient der Anmeldung; der Untis-Zugang wird ausschließlich in den Supabase Function Secrets gespeichert.
+Alle Besucher sehen denselben Kalender ohne Anmeldung. Die Termine stehen nicht als Dateien im Repository; die Seite lädt eine öffentliche Leseprojektion aus Supabase. Nur das bestätigte Betreiberkonto kann Lernseiten zuordnen oder einen Untis-Abruf auslösen. Der Untis-Zugang bleibt ausschließlich in den Supabase Function Secrets.
+
+Die parameterlose RPC `weiter_public_calendar()` veröffentlicht Datum, Uhrzeit, Fach, Raum, einen allgemeinen Klausurtitel und passende Lernseiten. Interne Quellen-IDs werden durch öffentliche IDs ersetzt; Kontodaten, rohe Untis-Titel, Zugangsdaten und interne Fehlermeldungen bleiben privat. Die zugrunde liegenden Tabellen erlauben weiterhin keinen anonymen Zugriff. Auch angemeldete fremde Konten erhalten keine Schreibrechte.
 
 ## Dateien
 
 - `calendar-app.js`, `calendar-model.mjs`, `calendar.css`: Oberfläche und Zuordnung der Lernseiten.
 - `calendar-config.js`: Projekt-URL und öffentlicher Publishable-Schlüssel. Hier dürfen keine geheimen Schlüssel stehen.
 - `supabase/migrations/202612010001_calendar.sql`: Tabellen, Zugriffsregeln und ausschließlich serverseitig aufrufbare Synchronisierungsfunktionen.
+- `supabase/migrations/202612010002_public_calendar.sql`: öffentliche Leseprojektion ohne Kontoinformationen oder Schreibzugriff.
 - `supabase/functions/_shared/`: getesteter Untis-Client und Kalenderdienst.
 - `supabase/functions/weiter-untis/index.ts`: erzeugte Edge Function für angemeldete Benutzer.
 - `supabase/functions/weiter-untis-cron/index.ts`: getrennte interne Abruffunktion; sie verlangt den geheimen Cron-Token und gibt keine Kalenderdaten zurück.
@@ -36,7 +39,7 @@ Der Server ist ausschließlich unter `http://127.0.0.1:49382/` erreichbar. Die n
 5. Die erzeugten Dateien als Edge Functions **weiter-untis** und **weiter-untis-cron** bereitstellen. Für **weiter-untis** bleibt die JWT-Prüfung aktiviert (`verify_jwt=true`); zusätzlich prüft der Handler die bestätigte Identität und Eigentümerfreigabe. Die getrennte Cron-Funktion verwendet `verify_jwt=false`, damit der interne Webhook mit modernen Schlüsseln erreichbar ist. Ihr Handler akzeptiert ausschließlich den zufälligen 256-Bit-Token mit serverseitig geprüftem Hash und die Aktion `sync`. Er gibt keine Klausurtermine zurück. Ohne diesen Token bleibt sie gesperrt.
 6. Im Supabase-Dashboard unter Edge Functions → Secrets selbst `UNTIS_USERNAME` und `UNTIS_PASSWORD` eintragen. Diese Werte gehören weder in die Website noch in SQL, GitHub oder Chatnachrichten. Die Supabase-Service-Zugangsdaten bezieht die Function aus ihrer serverseitigen Umgebung.
 7. Unter Authentication → URL Configuration die Adresse der Kalenderseite als Site URL und zulässige Weiterleitung setzen. Für dieses Portal: `https://schafermax809-arch.github.io/lernzettel/kalender.html`. Zum lokalen Prüfen außerdem `http://127.0.0.1:49382/kalender.html` zulassen.
-8. Auf der Kalenderseite ein Konto mit der in Schritt 2 angegebenen E-Mail-Adresse und einem eigenen Kalender-Passwort anlegen. Die E-Mail bestätigen, anmelden und „Jetzt aktualisieren“ wählen.
+8. Ein vorhandenes bestätigtes Betreiberkonto mit der in Schritt 2 angegebenen E-Mail-Adresse beibehalten; bei einer neuen Einrichtung in Authentication → Users ein bestätigtes Konto anlegen. Das Kalender-Passwort selbst festlegen. Auf der Kalenderseite unter „Verwalten“ anmelden und „Untis aktualisieren“ wählen. Besucher benötigen kein Konto.
 9. Erst nach erfolgreichem Cloud-Test die geprüften öffentlichen Änderungen über GitHub Pages veröffentlichen. Keine Dateien aus `private/`, keine Testdaten und keine Untis-Zugangsdaten übernehmen.
 
 ## Abruf und Datenumfang
@@ -51,4 +54,4 @@ Die Einrichtung verwendet moderne Publishable-/Secret-Schlüssel; sie hängt nic
 
 ## Validierung
 
-Die Node-Tests prüfen Zeiträume, ISO-Uhrzeiten, Zusammenfassung von Klausurblöcken, eigene Schülerressource, Abmeldung bei Fehlern, Zugriffsprüfung und Erhalt des letzten Stands. Die Datenbanktests führen die tatsächliche Migration zweimal in PGlite/PostgreSQL aus und prüfen RLS sowie Sperren. PGlite ersetzt lediglich den SHA-256-Einstieg von `pgcrypto`; Cron, Vault und der tatsächliche Cloud-Abruf benötigen zusätzlich einen Test im Supabase-Projekt.
+Die Node-Tests prüfen Zeiträume, ISO-Uhrzeiten, Zusammenfassung von Klausurblöcken, eigene Schülerressource, Abmeldung bei Fehlern, Zugriffsprüfung und Erhalt des letzten Stands. Die Datenbanktests führen beide tatsächlichen Migrationen zweimal in PGlite/PostgreSQL aus. Sie prüfen öffentliche Leserechte, Abgleich der Lernseiten, Ausschluss fremder Daten und den Schutz vor anonymen Schreib- oder Synchronisierungsaufrufen. PGlite ersetzt lediglich den SHA-256-Einstieg von `pgcrypto`; Cron, Vault und der tatsächliche Cloud-Abruf benötigen zusätzlich einen Test im Supabase-Projekt.

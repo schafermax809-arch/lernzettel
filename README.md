@@ -1,6 +1,6 @@
 # weiter. – Dein Lernraum
 
-Der private Klausurkalender und seine Einrichtung sind in [CALENDAR.md](CALENDAR.md) beschrieben. Termine und Lernseiten-Zuordnungen werden nach der Anmeldung aus Supabase geladen.
+Der gemeinsame Klausurkalender ist ohne Anmeldung sichtbar. Nur die Verwaltung und Lernseiten-Zuordnungen benötigen das Betreiberkonto. Einrichtung und Zugriff sind in [CALENDAR.md](CALENDAR.md) beschrieben.
 
 Persönliches Portal für zehn vorhandene Lernwebsites in sechs Fächern. Live unter https://schafermax809-arch.github.io/lernzettel/.
 
