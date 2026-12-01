@@ -4,12 +4,13 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c30">
 <meta name="description" content="Deine Lernwebsites im 3D-Karussell. Echte Seitenvorschauen, klare Klausurnummern und direkte Kapitel für Mathe, Biologie, BRC, VWL Informatik und Spanisch.">
 <title>weiter. · Dein Lernraum</title>
+<link rel="stylesheet" href="calendar-embed.css?v=1"><script src="calendar-embed.js?v=1" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="fonts/syne.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="carousel.css?v=cylinder-1"><link rel="stylesheet" href="calendar-nav.css?v=1"><script src="sites.js?v=spanisch-20261130" defer></script><script src="library.js?v=10-spanisch" defer></script><script src="portal.js?v=spanisch-20261130" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#sammlung">Zur Sammlung</a>
-<header class="header wrap" id="start"><a class="wordmark" href="#start" aria-label="weiter. Startseite">weiter<span>.</span></a><span class="header-caption">Dein eigener Lernraum</span><nav aria-label="Hauptnavigation"><a href="kalender.html" class="calendar-nav">Kalender</a><a href="#sammlung">Sammlung</a><button type="button" id="favorites-nav" aria-pressed="false">Favoriten <span id="favorites-count">0</span></button></nav></header>
+<header class="header wrap" id="start"><a class="wordmark" href="#start" aria-label="weiter. Startseite">weiter<span>.</span></a><span class="header-caption">Dein eigener Lernraum</span><nav aria-label="Hauptnavigation"><a href="#kalender" class="calendar-nav">Kalender</a><a href="#sammlung">Sammlung</a><button type="button" id="favorites-nav" aria-pressed="false">Favoriten <span id="favorites-count">0</span></button></nav></header>
 <main>
 <section class="intro wrap" aria-labelledby="hero-heading"><p class="eyebrow">10 Lernseiten. 6 Fächer. Dein Tempo.</p><h1 id="hero-heading">Dein nächster <em>Aha-Moment.</em></h1><p>Dreh dich zum richtigen Thema. Deine Lernseiten, einen Klick entfernt.</p></section>
 <section class="collection wrap" id="sammlung" aria-label="Deine Lernseiten">
@@ -23,6 +24,11 @@
 </div>
 <div class="selected-detail" id="selected-detail"></div><div class="grid-view" id="grid-view" hidden></div>
 <div class="empty-state" id="empty-state" hidden><h2>Noch nicht das Richtige gefunden?</h2><p id="empty-description"></p><button type="button" id="empty-reset" class="primary-button">Alle Lernseiten anzeigen</button></div>
+</section>
+<section class="home-calendar wrap" id="kalender" aria-labelledby="home-calendar-title">
+<div class="home-calendar-heading"><div><p class="eyebrow">DEINE KLAUSUREN IM BLICK</p><h2 id="home-calendar-title">Klausurkalender.</h2><p class="home-calendar-note">Alle Termine und die passenden Lernseiten.</p></div><a class="home-calendar-open" href="kalender.html">Kalender öffnen</a></div>
+<iframe id="home-calendar-frame" src="kalender.html?embed=1" title="Gemeinsamer Klausurkalender mit Wochenansicht" loading="lazy" height="1100"></iframe>
+<noscript><p><a href="kalender.html">Klausurkalender öffnen</a></p></noscript>
 </section>
 <section class="recent-section wrap" id="recent-section" hidden aria-labelledby="recent-title"><div class="recent-heading"><h2 id="recent-title">Zuletzt geöffnet</h2><button type="button" id="clear-recent" class="text-button">Verlauf leeren</button></div><div class="recent-list" id="recent-list"></div></section>
 </main>

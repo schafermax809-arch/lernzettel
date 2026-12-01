@@ -1,0 +1,10 @@
+.home-calendar{border-top:1px solid var(--line);padding-top:34px;padding-bottom:38px;scroll-margin-top:24px}
+.home-calendar-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:22px}
+.home-calendar-heading h2{font:600 clamp(28px,3.8vw,42px)/1.15 Syne,Arial,sans-serif;letter-spacing:-.045em;margin-top:8px}
+.home-calendar-note{color:var(--muted);margin-top:10px;font-size:16px}
+.home-calendar-open{flex-shrink:0;border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-size:14px;color:var(--gold)}
+.home-calendar-open:hover{background:#ffffff08}
+#home-calendar-frame{display:block;width:100%;border:0;background:var(--ink)}
+.calendar-embedded .top,.calendar-embedded .heading,.calendar-embedded .footer,.calendar-embedded .skip-link{display:none}
+.calendar-embedded #calendar-main{width:100%;max-width:none;margin:0;padding:2px 4px 6px}
+@media(max-width:650px){.home-calendar{padding-top:26px;padding-bottom:24px}.home-calendar-heading{align-items:flex-start;flex-wrap:wrap;gap:16px}.home-calendar-heading h2{font-size:30px}.home-calendar-open{min-height:44px}}

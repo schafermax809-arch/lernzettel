@@ -3,7 +3,7 @@ import {normalizeTimetableExams}from'../supabase/functions/_shared/untis-core.mj
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.ttf':'font/ttf','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{
-  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');
+  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','SAMEORIGIN');
   if(req.headers.host!=='127.0.0.1:49382'){res.writeHead(403);res.end();return;}
   const path=new URL(req.url,'http://127.0.0.1:49382').pathname;
   try{

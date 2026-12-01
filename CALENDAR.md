@@ -4,6 +4,8 @@
 
 Eine Klausur kann einer Lernseite und dem Status „vorhanden“, „in Arbeit“ oder „fehlt“ zugeordnet werden. Automatische Vorschläge müssen vor der Übernahme bestätigt werden.
 
+Auf der Startseite steht derselbe Kalender direkt unter dem Karussell. `kalender.html?embed=1` blendet im eingebetteten Kalender den eigenen Seitenkopf und Fußbereich aus. `calendar-embed.js` passt die Höhe an den Inhalt an und akzeptiert Größenmeldungen ausschließlich vom Kalenderfenster derselben Origin. Die normale Kalenderseite bleibt über „Kalender öffnen“ erreichbar.
+
 Alle Besucher sehen denselben Kalender ohne Anmeldung. Die Termine stehen nicht als Dateien im Repository; die Seite lädt eine öffentliche Leseprojektion aus Supabase. Nur das bestätigte Betreiberkonto kann Lernseiten zuordnen oder einen Untis-Abruf auslösen. Der Untis-Zugang bleibt ausschließlich in den Supabase Function Secrets.
 
 Die parameterlose RPC `weiter_public_calendar()` veröffentlicht Datum, Uhrzeit, Fach, Raum, einen allgemeinen Klausurtitel und passende Lernseiten. Interne Quellen-IDs werden durch öffentliche IDs ersetzt; Kontodaten, rohe Untis-Titel, Zugangsdaten und interne Fehlermeldungen bleiben privat. Die zugrunde liegenden Tabellen erlauben weiterhin keinen anonymen Zugriff. Auch angemeldete fremde Konten erhalten keine Schreibrechte.
