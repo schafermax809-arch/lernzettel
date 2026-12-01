@@ -1,0 +1,7 @@
+[functions.weiter-untis]
+verify_jwt = true
+
+# Dedicated signed internal webhook. The handler requires the database-generated
+# 256-bit token, checks its server-only hash and returns no calendar records.
+[functions.weiter-untis-cron]
+verify_jwt = false

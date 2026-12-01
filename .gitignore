@@ -2,3 +2,7 @@
 Thumbs.db
 node_modules/
 *.log
+.env*
+private/
+test-results/
+.supabase/

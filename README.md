@@ -1,6 +1,8 @@
 # weiter. – Dein Lernraum
 
-Persönliches Portal für neun vorhandene Lernwebsites in fünf Fächern. Live unter https://schafermax809-arch.github.io/lernzettel/.
+Der private Klausurkalender und seine Einrichtung sind in [CALENDAR.md](CALENDAR.md) beschrieben. Termine und Lernseiten-Zuordnungen werden nach der Anmeldung aus Supabase geladen.
+
+Persönliches Portal für zehn vorhandene Lernwebsites in sechs Fächern. Live unter https://schafermax809-arch.github.io/lernzettel/.
 
 ## Aktuelle Ansicht (29.11.2026)
 

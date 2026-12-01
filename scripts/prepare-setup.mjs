@@ -1,0 +1,10 @@
+import{readFile,writeFile,mkdir}from'node:fs/promises';
+const root=new URL('../',import.meta.url),config=JSON.parse(await readFile(new URL('private/setup-config.json',root),'utf8'));
+if(!config.email||!/^https:\/\/[a-z]+\.supabase\.co$/.test(config.url)||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(config.publicKey))throw new Error('Verified project URL and browser-safe publishable key required. Secret/service-role keys are rejected.');
+const literal=s=>s.replaceAll("'","''");
+const migration=await readFile(new URL('supabase/migrations/202612010001_calendar.sql',root),'utf8');
+const setup=(await readFile(new URL('supabase/setup-calendar.sql',root),'utf8')).replaceAll('__OWNER_EMAIL__',literal(config.email)).replaceAll('__PROJECT_URL__',literal(config.url)).replaceAll('__PUBLIC_PUBLISHABLE_KEY__',literal(config.publicKey));
+await mkdir(new URL('private/',root),{recursive:true});
+await writeFile(new URL('private/setup.sql',root),migration+'\n'+setup,'utf8');
+await writeFile(new URL('calendar-config.js',root),"'use strict';\nwindow.WEITER_CALENDAR_CONFIG = Object.freeze("+JSON.stringify({url:config.url,publicKey:config.publicKey,functionName:'weiter-untis'},null,2)+");\n",'utf8');
+console.log('Einrichtung vorbereitet: private/setup.sql. Enthält keine Untis-Zugangsdaten.');
